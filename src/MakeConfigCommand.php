@@ -43,11 +43,11 @@ final class MakeConfigCommand extends Command
         }
 
         $generator = new Generator();
-        /** @var string|null $preset */
+        /** @var mixed $preset */
         $preset = $input->getOption('preset');
         /** @var string[] $names */
         $names = $input->getOption('plugin');
-        $plugins = $preset !== null && $preset !== '' ? Plugins::fromPreset($preset) : Plugins::fromPlugins($names);
+        $plugins = \is_string($preset) && $preset !== '' ? Plugins::fromPreset($preset) : Plugins::fromPlugins($names);
 
         try {
             $config = $generator->generate($plugins);

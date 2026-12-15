@@ -80,6 +80,25 @@ final class VersionsCommandTest
             ->notContains('2023.3.12');
     }
 
+    public function showsEveryStability(): void
+    {
+        $display = self::run(
+            ['--os' => 'linux', '--arch' => 'amd64', '--stability' => 'dev', '--filter' => '^2024.1'],
+            ['v2024.1.0' => ['roadrunner-2024.1.0-linux-amd64.tar.gz']],
+            ['v2024.1.0-rc.1' => ['roadrunner-2024.1.0-rc.1-linux-amd64.tar.gz']],
+            ['v2024.1.0-beta.1' => ['roadrunner-2024.1.0-beta.1-linux-amd64.tar.gz']],
+            ['v2024.1.0-alpha.1' => ['roadrunner-2024.1.0-alpha.1-linux-amd64.tar.gz']],
+            ['v2024.1.x-dev' => ['roadrunner-2024.1.x-dev-linux-amd64.tar.gz']],
+        );
+
+        Assert::string($display)
+            ->matchesRegex('/2024\.1\.0\s+stable\s/')
+            ->matchesRegex('/2024\.1\.0-RC1\s+RC\s/')
+            ->matchesRegex('/2024\.1\.0-beta1\s+beta\s/')
+            ->matchesRegex('/2024\.1\.0-alpha1\s+alpha\s/')
+            ->matchesRegex('/\sdev\s/');
+    }
+
     public function acceptsAlternativeConstraints(): void
     {
         $display = self::run(

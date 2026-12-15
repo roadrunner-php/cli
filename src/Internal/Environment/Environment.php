@@ -18,6 +18,9 @@ final class Environment
 {
     /**
      * @return string|null The variable from `$_ENV`, then from `$_SERVER`; null when it is not a string in either.
+     *
+     * The environment of a CLI process is set by the person running it, so values read from it are not untrusted input.
+     * @psalm-taint-escape input
      */
     public static function get(string $key): ?string
     {

@@ -40,6 +40,7 @@
     "require": {
         "php": ">=8.2",
         "composer-runtime-api": "^2.0",
+        "ext-filter": "*",
         "composer/semver": "^3.4",
         "internal/dload": "^1.19.1",
         "roadrunner/worker": "^3.8",
@@ -48,13 +49,13 @@
         "symfony/yaml": "^5.4.49 || ^6.4.17 || ^7.2 || ^8.0"
     },
     "require-dev": {
+        "bamarni/composer-bin-plugin": "^1.8",
         "jetbrains/phpstorm-attributes": "^1.2",
         "llm/skills": "^1.14",
         "roxblnfk/unpoly": "^1.8",
         "spiral/code-style": "^2.3.1",
         "spiral/dumper": "^3.3",
-        "testo/testo": "^0.10.55",
-        "vimeo/psalm": "^6 || ^7"
+        "testo/testo": "^0.10.55"
     },
     "replace": {
         "spiral/roadrunner-cli": "self.version"
@@ -72,12 +73,14 @@
     "scripts": {
         "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
         "cs:fix": "php-cs-fixer fix -v",
-        "psalm": "psalm",
-        "psalm:baseline": "psalm --set-baseline=psalm-baseline.xml",
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "test": "vendor/bin/testo"
     },
     "config": {
         "allow-plugins": {
+            "bamarni/composer-bin-plugin": true,
             "llm/skills": true
         },
         "sort-packages": true,
@@ -85,6 +88,13 @@
             "ignore": {
                 "GHSA-g9pc-8g42-g6vq": "False positive: the range < 2025.1.0 also matches RoadRunner 3.x, which is not affected"
             }
+        }
+    },
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": false,
+            "target-directory": "vendor-bin"
         }
     },
     "minimum-stability": "dev",
