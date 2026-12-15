@@ -167,7 +167,6 @@ final class GetBinaryCommand extends Command
         }
 
         $generator = new Generator();
-        /** @var string|null $preset */
         $preset = $in->getOption('preset');
         /** @var string[] $names */
         $names = $in->getOption('plugin');

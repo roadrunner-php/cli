@@ -43,7 +43,6 @@ final class MakeConfigCommand extends Command
         }
 
         $generator = new Generator();
-        /** @var string|null $preset */
         $preset = $input->getOption('preset');
         /** @var string[] $names */
         $names = $input->getOption('plugin');
