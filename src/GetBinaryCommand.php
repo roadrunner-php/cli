@@ -167,10 +167,11 @@ final class GetBinaryCommand extends Command
         }
 
         $generator = new Generator();
+        /** @var mixed $preset */
         $preset = $in->getOption('preset');
         /** @var string[] $names */
         $names = $in->getOption('plugin');
-        $plugins = $preset !== null && $preset !== '' ? Plugins::fromPreset($preset) : Plugins::fromPlugins($names);
+        $plugins = \is_string($preset) && $preset !== '' ? Plugins::fromPreset($preset) : Plugins::fromPlugins($names);
 
         try {
             $config = $generator->generate($plugins);
