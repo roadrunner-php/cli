@@ -9,6 +9,7 @@ use Spiral\RoadRunner\Console\Internal\Option\OperatingSystemOption;
 use Spiral\RoadRunner\Console\Internal\Option\StabilityOption;
 use Spiral\RoadRunner\Console\Tests\Unit\Stub\OptionHost;
 use Testo\Assert;
+use Testo\Data\DataSet;
 use Testo\Test;
 
 /**
@@ -38,13 +39,18 @@ final class EnvironmentOptionsTest
         Assert::same($host->display(), '');
     }
 
-    public function stabilityNormalizesLowercaseReleaseCandidate(): void
+    #[DataSet(['rc', 'RC'])]
+    #[DataSet(['Rc', 'RC'])]
+    #[DataSet(['RC', 'RC'])]
+    #[DataSet(['Beta', 'beta'])]
+    #[DataSet(['STABLE', 'stable'])]
+    public function stabilityIgnoresCase(string $value, string $expected): void
     {
         $host = new OptionHost();
         $option = new StabilityOption($host->command);
-        $input = $host->input(['--stability' => 'rc']);
+        $input = $host->input(['--stability' => $value]);
 
-        Assert::same($option->get($input, $host->io($input)), 'RC');
+        Assert::same($option->get($input, $host->io($input)), $expected);
         Assert::same($host->display(), '');
     }
 
