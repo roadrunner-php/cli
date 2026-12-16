@@ -14,6 +14,7 @@
 /composer.json   -export-ignore
 /LICENSE         -export-ignore
 /README.md       -export-ignore
+/CHANGELOG.md    -export-ignore
 
 # Autoloaded source code and the `rr` CLI entry point.
 /src             -export-ignore
