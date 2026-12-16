@@ -54,6 +54,7 @@
         "llm/skills": "^1.14",
         "roxblnfk/unpoly": "^1.8",
         "spiral/dumper": "^3.3",
+        "testo/bridge-infection": "^0.1.9",
         "testo/testo": "^0.10.55"
     },
     "replace": {
@@ -75,6 +76,18 @@
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
+        "infect": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --threads=max --min-msi=75 --min-covered-msi=75"
+        ],
+        "infect:ci": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=75 --min-covered-msi=75"
+        ],
+        "infect:ci-diff": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=75 --min-covered-msi=75 --git-diff-lines --ignore-msi-with-no-mutations"
+        ],
         "test": "vendor/bin/testo"
     },
     "config": {
