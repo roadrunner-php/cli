@@ -38,6 +38,16 @@ final class EnvironmentOptionsTest
         Assert::same($host->display(), '');
     }
 
+    public function stabilityNormalizesLowercaseReleaseCandidate(): void
+    {
+        $host = new OptionHost();
+        $option = new StabilityOption($host->command);
+        $input = $host->input(['--stability' => 'rc']);
+
+        Assert::same($option->get($input, $host->io($input)), 'RC');
+        Assert::same($host->display(), '');
+    }
+
     public function stabilityWarnsAboutUnknownValue(): void
     {
         $host = new OptionHost();
