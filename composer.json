@@ -10,6 +10,7 @@
         "binary",
         "download"
     ],
+    "homepage": "https://roadrunner.dev/",
     "license": "MIT",
     "authors": [
         {
@@ -21,21 +22,20 @@
             "homepage": "https://github.com/roadrunner-server/roadrunner/graphs/contributors"
         }
     ],
-    "bin": [
-        "bin/rr"
-    ],
-    "homepage": "https://roadrunner.dev/",
     "support": {
-        "docs": "https://docs.roadrunner.dev/docs/general/install",
         "issues": "https://github.com/roadrunner-server/roadrunner/issues",
         "source": "https://github.com/roadrunner-php/cli",
-        "chat": "https://discord.gg/V6EK4he"
+        "docs": "https://docs.roadrunner.dev/docs/general/install",
+        "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/roadrunner-server"
         }
+    ],
+    "bin": [
+        "bin/rr"
     ],
     "require": {
         "php": ">=8.2",
