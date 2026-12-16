@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.1.1](https://github.com/roadrunner-php/cli/compare/3.1.0...3.1.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* ignore the case of --stability ([#80](https://github.com/roadrunner-php/cli/issues/80)) ([23dcfd0](https://github.com/roadrunner-php/cli/commit/23dcfd031dcced52b091320508252de388e2a4a1))
+
+
+### Documentation
+
+* add the Codecov badge ([#85](https://github.com/roadrunner-php/cli/issues/85)) ([c3f5656](https://github.com/roadrunner-php/cli/commit/c3f56561aa4b094ff227499588a2ff965fe71598))
+
+
+### Code Refactoring
+
+* move Psalm to vendor-bin and upgrade to Psalm 7 ([#78](https://github.com/roadrunner-php/cli/issues/78)) ([6d50d4e](https://github.com/roadrunner-php/cli/commit/6d50d4eb8c86f6baf3035b6ee2295b2437580e52))
+
 ## [3.1.0](https://github.com/roadrunner-php/cli/compare/3.0.1...3.1.0) (2026-10-30)
 
 
