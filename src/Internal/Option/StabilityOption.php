@@ -31,10 +31,14 @@ final class StabilityOption extends Option
     {
         $stability = parent::get($input, $io);
 
-        if (! Stability::isValid($stability)) {
-            $message = 'Possibly invalid stability (--%s=%s) option (available: %s)';
-            $io->warning(\sprintf($message, $this->name, $stability, \implode(', ', Stability::all())));
+        foreach (Stability::all() as $known) {
+            if (\strcasecmp($known, $stability) === 0) {
+                return $known;
+            }
         }
+
+        $message = 'Possibly invalid stability (--%s=%s) option (available: %s)';
+        $io->warning(\sprintf($message, $this->name, $stability, \implode(', ', Stability::all())));
 
         return $stability;
     }

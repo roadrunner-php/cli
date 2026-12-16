@@ -45,6 +45,14 @@ final class VersionsTest
             ->matchesRegex('/^\s*3\.5\.0-beta1\s+beta\s+✓\s+\(4\)\s+✓\s*$/mu');
     }
 
+    public function lowercaseRcExcludesBetaReleases(): void
+    {
+        $result = $this->rr()->run([...self::ARGS, '--stability=rc']);
+
+        Assert::same($result->exitCode, 0, (string) $result);
+        Assert::same(self::releases($result->stdout), ['3.5.0-RC1', '3.4.0', '3.2.0', '3.1.0', '2025.1.5', '2.12.3']);
+    }
+
     public function filtersByVersionConstraint(): void
     {
         $result = $this->rr()->run([...self::ARGS, '--filter=^3.1 <3.4']);
